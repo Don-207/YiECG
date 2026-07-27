@@ -4,10 +4,15 @@
 # Date: 2026-07-27
 # Version: 1.0.0
 
-applications/*/MDK-ARM/*/
-applications/*/MDK-ARM/*.uvoptx
-applications/*/MDK-ARM/*.uvguix.*
-applications/*/generated/
+firmware/build/
+firmware/images/*/generated/
+firmware/projects/keil/**/DebugConfig/
+firmware/projects/keil/**/RTE/
+firmware/projects/keil/**/*.uvoptx
+firmware/projects/keil/**/*.uvguix.*
+firmware/projects/keil/application/ECG/
+/applications/
+/firmware/application/
 Tools/**/build*/
 __pycache__/
 *.pyc

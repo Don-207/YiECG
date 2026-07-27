@@ -5,7 +5,7 @@
 
 #include "main.h"
 
-#include "../../App/ecg_service.h"
+#include "App/ecg_service.h"
 #include "yi_device.h"
 #include "yi_generated.h"
 #include "yi_system.h"

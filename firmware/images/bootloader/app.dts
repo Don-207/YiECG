@@ -1,0 +1,21 @@
+/*
+ * File: app.dts
+ * Function: Select the minimum YiECG devices required by the bootloader image.
+ * Author: Don
+ * Date: 2026-07-27
+ * Version: 1.0.0
+ */
+
+/include/ "../../../boards/ECG-Board/board.dts"
+
+&console0 {
+    status = "okay";
+};
+
+&led0 {
+    status = "okay";
+};
+
+&usart1 {
+    status = "okay";
+};

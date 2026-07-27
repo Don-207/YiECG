@@ -15,7 +15,7 @@ release binaries independent from the shared YiCore framework.
 ## Repository layout
 
 ```text
-applications/ECG/       ECG firmware and Keil project
+firmware/               Shared firmware plus application/bootloader/test images
 boards/ECG-Board/       Product PCB DeviceTree description
 Tools/ECGMonitor/       Qt host application, tests, captures, and runtime
 YiCore/                 Shared framework pinned as a Git submodule
@@ -35,9 +35,22 @@ git submodule update --init --recursive
 
 ## Firmware build
 
-Open `applications/ECG/MDK-ARM/ECG.uvprojx` with Keil MDK-ARM and build the
-`ECG` target. The project references shared sources and generators below the
-pinned `YiCore/` submodule.
+Open `firmware/projects/keil/application/ECG.uvprojx` with Keil MDK-ARM and
+build the `ECG` target. The production application references shared sources
+and generators below the pinned `YiCore/` submodule.
+
+GCC uses one CMake entry and selects only the image delta:
+
+```powershell
+cmake -G "MinGW Makefiles" -S firmware/projects/gcc `
+  -B firmware/build/gcc-application `
+  -DCMAKE_TOOLCHAIN_FILE=firmware/projects/gcc/arm-none-eabi.cmake `
+  -DYIECG_IMAGE=application
+cmake --build firmware/build/gcc-application
+```
+
+Valid image values are `application`, `bootloader`, and `test`. See
+`firmware/README.md` for the layout and toolchain options.
 
 ## Host application build
 
