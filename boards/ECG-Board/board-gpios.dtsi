@@ -1,0 +1,123 @@
+    led0_gpio: led0-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOA";
+        pin = <15>;
+        clocks = <&clk_gpioa>;
+        init-level = "pre-kernel";
+        init-priority = <10>;
+        status = "available";
+    };
+
+    key0: key0 {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOC";
+        pin = <13>;
+        clocks = <&clk_gpioc>;
+        direction = "input";
+        pull = "up";
+        interrupt = "falling";
+        irq-priority = <10>;
+        init-level = "pre-kernel";
+        init-priority = <10>;
+        status = "disabled";
+    };
+
+    soft_i2c0_scl_gpio: soft-i2c0-scl-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOA";
+        pin = <2>;
+        clocks = <&clk_gpioa>;
+        direction = "output";
+        drive = "open-drain";
+        pull = "up";
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };
+
+    soft_i2c0_sda_gpio: soft-i2c0-sda-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOA";
+        pin = <3>;
+        clocks = <&clk_gpioa>;
+        direction = "output";
+        drive = "open-drain";
+        pull = "up";
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };
+
+    soft_spi0_sck_gpio: soft-spi0-sck-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOA";
+        pin = <5>;
+        clocks = <&clk_gpioa>;
+        direction = "output";
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };
+
+    soft_spi0_miso_gpio: soft-spi0-miso-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOA";
+        pin = <6>;
+        clocks = <&clk_gpioa>;
+        direction = "input";
+        pull = "none";
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };
+
+    soft_spi0_mosi_gpio: soft-spi0-mosi-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOA";
+        pin = <7>;
+        clocks = <&clk_gpioa>;
+        direction = "output";
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };
+
+    ads1298_cs_gpio: ads1298-cs-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOB";
+        pin = <12>;
+        clocks = <&clk_gpiob>;
+        direction = "output";
+        drive = "push-pull";
+        pull = "none";
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };
+
+    ads1298_drdy_gpio: ads1298-drdy-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOC";
+        pin = <6>;
+        clocks = <&clk_gpioc>;
+        direction = "input";
+        pull = "up";
+        interrupt = "falling";
+        irq-priority = <5>;
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };
+
+    ads1298_enable_gpio: ads1298-enable-gpio {
+        compatible = "yi,stm32-gpio";
+        port = "GPIOC";
+        pin = <8>;
+        clocks = <&clk_gpioc>;
+        direction = "output";
+        drive = "push-pull";
+        pull = "none";
+        init-level = "pre-kernel";
+        init-priority = <20>;
+        status = "available";
+    };

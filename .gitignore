@@ -1,0 +1,13 @@
+# File: .gitignore
+# Function: Exclude generated product build and user-specific files.
+# Author: Don
+# Date: 2026-07-27
+# Version: 1.0.0
+
+applications/*/MDK-ARM/*/
+applications/*/MDK-ARM/*.uvoptx
+applications/*/MDK-ARM/*.uvguix.*
+applications/*/generated/
+Tools/**/build*/
+__pycache__/
+*.pyc
