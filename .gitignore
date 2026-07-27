@@ -10,7 +10,7 @@ firmware/projects/keil/**/DebugConfig/
 firmware/projects/keil/**/RTE/
 firmware/projects/keil/**/*.uvoptx
 firmware/projects/keil/**/*.uvguix.*
-firmware/projects/keil/application/ECG/
+firmware/projects/keil/ECG/
 /applications/
 /firmware/application/
 Tools/**/build*/

@@ -20,7 +20,7 @@ Version: 1.0.0
 - Production image: `firmware/images/application/`
 - Bootloader scaffold: `firmware/images/bootloader/`
 - Board-test image: `firmware/images/test/`
-- Keil application project: `firmware/projects/keil/application/ECG.uvprojx`
+- Keil application project: `firmware/projects/keil/ECG.uvprojx`
 - GCC entry: `firmware/projects/gcc/CMakeLists.txt`
 - Host application: `Tools/ECGMonitor/`
 

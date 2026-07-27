@@ -72,8 +72,8 @@
           <BeforeMake>
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>1</RunUserProg2>
-            <UserProg1Name>python ..\..\..\..\YiCore\scripts\yi_dts_gen.py --dts ..\..\..\images\application\app.dts --bindings ..\..\..\..\YiCore\dts\bindings --output ..\..\..\images\application\generated</UserProg1Name>
-            <UserProg2Name>python ..\..\..\..\YiCore\scripts\yi_build_info_gen.py --image application --version-file ..\..\..\images\application\VERSION --output ..\..\..\images\application\generated\yi_build_info.c</UserProg2Name>
+            <UserProg1Name>python ..\..\..\YiCore\scripts\yi_dts_gen.py --dts ..\..\images\application\app.dts --bindings ..\..\..\YiCore\dts\bindings --output ..\..\images\application\generated</UserProg1Name>
+            <UserProg2Name>python ..\..\..\YiCore\scripts\yi_build_info_gen.py --image application --version-file ..\..\images\application\VERSION --output ..\..\images\application\generated\yi_build_info.c</UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopB1X>0</nStopB1X>
@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xE</Define>
               <Undefine></Undefine>
-              <IncludePath>../../../common/Core/Inc;../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../../YiCore/vendor/st/cmsis/Device/ST/STM32F1xx/Include;../../../../YiCore/vendor/st/cmsis/Include;../../../../YiCore/core;../../../../YiCore/drivers/led;../../../images/application/generated;../../../../YiCore/drivers/uart;../../../../YiCore/drivers/gpio;../../../../YiCore/drivers/pinmux;../../../../YiCore/drivers/clock;../../../../YiCore/drivers/flash;../../../../YiCore/drivers/eeprom;../../../../YiCore/drivers/eeprom/at24c02;../../../../YiCore/drivers/timer;../../../../YiCore/drivers/spi;../../../../YiCore/drivers/i2c;../../../../YiCore/drivers/can;../../../../YiCore/drivers/adc;../../../../YiCore/drivers/adc/ads1298;../../../../YiCore/subsys/console;../../../../YiCore/subsys/log;../../../../YiCore/subsys/timer;../../../../YiCore/ports/rtt;../../../../YiCore/soc/st/stm32/stm32f1;../../../../YiCore/third_party/RTT;../../../../YiCore/third_party/lwrb/src/include</IncludePath>
+              <IncludePath>../../common/Core/Inc;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../YiCore/vendor/st/cmsis/Device/ST/STM32F1xx/Include;../../../YiCore/vendor/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../images/application/generated;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/src/include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -371,7 +371,7 @@
             <TextAddressRange></TextAddressRange>
             <DataAddressRange></DataAddressRange>
             <pXoBase></pXoBase>
-            <ScatterFile>..\..\..\images\application\generated\yi_app.sct</ScatterFile>
+            <ScatterFile>..\..\images\application\generated\yi_app.sct</ScatterFile>
             <IncludeLibs></IncludeLibs>
             <IncludeLibsPath></IncludeLibsPath>
             <Misc></Misc>
@@ -397,32 +397,32 @@
             <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../images/application/main.c</FilePath>
+              <FilePath>../../images/application/main.c</FilePath>
             </File>
             <File>
               <FileName>ecg_service.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../images/application/App/ecg_service.c</FilePath>
+              <FilePath>../../images/application/App/ecg_service.c</FilePath>
             </File>
             <File>
               <FileName>ecg_protocol.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../images/application/App/ecg_protocol.c</FilePath>
+              <FilePath>../../images/application/App/ecg_protocol.c</FilePath>
             </File>
             <File>
               <FileName>gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../common/Core/Src/gpio.c</FilePath>
+              <FilePath>../../common/Core/Src/gpio.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_it.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../common/Core/Src/stm32f1xx_it.c</FilePath>
+              <FilePath>../../common/Core/Src/stm32f1xx_it.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_msp.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../common/Core/Src/stm32f1xx_hal_msp.c</FilePath>
+              <FilePath>../../common/Core/Src/stm32f1xx_hal_msp.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -432,27 +432,27 @@
             <File>
               <FileName>stm32f1xx_hal_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_spi.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_spi.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_i2c.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_i2c.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_can.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_can.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_can.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_gpio_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio_ex.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_tim.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -508,7 +508,7 @@
             <File>
               <FileName>stm32f1xx_hal_tim_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim_ex.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim_ex.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -564,57 +564,57 @@
             <File>
               <FileName>stm32f1xx_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_rcc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_rcc_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc_ex.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_dma.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_dma.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_cortex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_cortex.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_cortex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_pwr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_pwr.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_pwr.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_flash_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash_ex.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_exti.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_exti.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_exti.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_uart.c</FilePath>
+              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_uart.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -675,7 +675,7 @@
             <File>
               <FileName>system_stm32f1xx.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../common/Core/Src/system_stm32f1xx.c</FilePath>
+              <FilePath>../../common/Core/Src/system_stm32f1xx.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -685,12 +685,12 @@
             <File>
               <FileName>yi_device.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\core\yi_device.c</FilePath>
+              <FilePath>..\..\..\YiCore\core\yi_device.c</FilePath>
             </File>
             <File>
               <FileName>yi_build_info.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\core\yi_build_info.c</FilePath>
+              <FilePath>..\..\..\YiCore\core\yi_build_info.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -700,117 +700,117 @@
             <File>
               <FileName>yi_led.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\led\yi_led.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\led\yi_led.c</FilePath>
             </File>
             <File>
               <FileName>yi_uart_stm32.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_uart_stm32.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_uart_stm32.c</FilePath>
             </File>
             <File>
               <FileName>yi_uart_dma_lwrb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\uart\yi_uart_dma_lwrb.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\uart\yi_uart_dma_lwrb.c</FilePath>
             </File>
             <File>
               <FileName>yi_gpio_stm32f1.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_gpio_stm32f1.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_gpio_stm32f1.c</FilePath>
             </File>
             <File>
               <FileName>yi_pinmux_stm32f1.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_pinmux_stm32f1.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_pinmux_stm32f1.c</FilePath>
             </File>
             <File>
               <FileName>yi_clock_stm32f1.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_clock_stm32f1.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_clock_stm32f1.c</FilePath>
             </File>
             <File>
               <FileName>yi_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\flash\yi_flash.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\flash\yi_flash.c</FilePath>
             </File>
             <File>
               <FileName>yi_flash_stm32f1.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_flash_stm32f1.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_flash_stm32f1.c</FilePath>
             </File>
             <File>
               <FileName>yi_eeprom.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\eeprom\yi_eeprom.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\eeprom\yi_eeprom.c</FilePath>
             </File>
             <File>
               <FileName>yi_at24c02.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\eeprom\at24c02\yi_at24c02.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\eeprom\at24c02\yi_at24c02.c</FilePath>
             </File>
             <File>
               <FileName>yi_timer_stm32f1.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_timer_stm32f1.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_timer_stm32f1.c</FilePath>
             </File>
             <File>
               <FileName>yi_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\spi\yi_spi.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\spi\yi_spi.c</FilePath>
             </File>
             <File>
               <FileName>yi_adc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\adc\yi_adc.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\adc\yi_adc.c</FilePath>
             </File>
             <File>
               <FileName>yi_ads1298.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\adc\ads1298\yi_ads1298.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\adc\ads1298\yi_ads1298.c</FilePath>
             </File>
             <File>
               <FileName>yi_soft_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\spi\yi_soft_spi.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\spi\yi_soft_spi.c</FilePath>
             </File>
             <File>
               <FileName>yi_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\i2c\yi_i2c.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\i2c\yi_i2c.c</FilePath>
             </File>
             <File>
               <FileName>yi_soft_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\drivers\i2c\yi_soft_i2c.c</FilePath>
+              <FilePath>..\..\..\YiCore\drivers\i2c\yi_soft_i2c.c</FilePath>
             </File>
             <File>
               <FileName>yi_can_stm32f1.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_can_stm32f1.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_can_stm32f1.c</FilePath>
             </File>
             <File>
               <FileName>yi_stm32_periph.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_stm32_periph.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_stm32_periph.c</FilePath>
             </File>
             <File>
               <FileName>yi_stm32_system.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_stm32_system.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_stm32_system.c</FilePath>
             </File>
             <File>
               <FileName>yi_i2c_stm32.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_i2c_stm32.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_i2c_stm32.c</FilePath>
             </File>
             <File>
               <FileName>yi_spi_stm32.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_spi_stm32.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_spi_stm32.c</FilePath>
             </File>
             <File>
               <FileName>yi_adc_stm32f1.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\soc\st\stm32\stm32f1\yi_adc_stm32f1.c</FilePath>
+              <FilePath>..\..\..\YiCore\soc\st\stm32\stm32f1\yi_adc_stm32f1.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -820,12 +820,12 @@
             <File>
               <FileName>yi_generated.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\images\application\generated\yi_generated.c</FilePath>
+              <FilePath>..\..\images\application\generated\yi_generated.c</FilePath>
             </File>
             <File>
               <FileName>yi_build_info.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\images\application\generated\yi_build_info.c</FilePath>
+              <FilePath>..\..\images\application\generated\yi_build_info.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -835,17 +835,17 @@
             <File>
               <FileName>yi_console.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\subsys\console\yi_console.c</FilePath>
+              <FilePath>..\..\..\YiCore\subsys\console\yi_console.c</FilePath>
             </File>
             <File>
               <FileName>yi_log.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\subsys\log\yi_log.c</FilePath>
+              <FilePath>..\..\..\YiCore\subsys\log\yi_log.c</FilePath>
             </File>
             <File>
               <FileName>yi_soft_timer.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\subsys\timer\yi_soft_timer.c</FilePath>
+              <FilePath>..\..\..\YiCore\subsys\timer\yi_soft_timer.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -855,7 +855,7 @@
             <File>
               <FileName>yi_rtt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\ports\rtt\yi_rtt.c</FilePath>
+              <FilePath>..\..\..\YiCore\ports\rtt\yi_rtt.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -865,12 +865,12 @@
             <File>
               <FileName>SEGGER_RTT.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\third_party\RTT\SEGGER_RTT.c</FilePath>
+              <FilePath>..\..\..\YiCore\third_party\RTT\SEGGER_RTT.c</FilePath>
             </File>
             <File>
               <FileName>lwrb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\..\YiCore\third_party\lwrb\src\lwrb\lwrb.c</FilePath>
+              <FilePath>..\..\..\YiCore\third_party\lwrb\src\lwrb\lwrb.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -880,7 +880,7 @@
             <File>
               <FileName>architecture-roadmap.md</FileName>
               <FileType>5</FileType>
-              <FilePath>..\..\..\..\YiCore\docs\architecture-roadmap.md</FilePath>
+              <FilePath>..\..\..\YiCore\docs\architecture-roadmap.md</FilePath>
             </File>
           </Files>
         </Group>

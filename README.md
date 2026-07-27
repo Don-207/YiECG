@@ -35,9 +35,9 @@ git submodule update --init --recursive
 
 ## Firmware build
 
-Open `firmware/projects/keil/application/ECG.uvprojx` with Keil MDK-ARM and
-build the `ECG` target. The production application references shared sources
-and generators below the pinned `YiCore/` submodule.
+Open `firmware/projects/keil/ECG.uvprojx` with Keil MDK-ARM and build the
+`ECG` target. The production application references shared sources and
+generators below the pinned `YiCore/` submodule.
 
 GCC uses one CMake entry and selects only the image delta:
 
