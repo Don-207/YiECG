@@ -13,7 +13,7 @@ Version: 1.0.0
 - Local path: `D:\code\mcu\YiECG`
 - Product repository: `Don-207/YiECG`
 - Shared framework: `YiCore/` Git submodule
-- Pinned YiCore commit: `14d5b89d58648a78cca9bda59963f3dff0bfe221`
+- Pinned YiCore commit: `408af1a949b978ab9a838d7fabc77a3d118f724f`
 - MCU: STM32F103RCT6
 - Board: `boards/ECG-Board/`
 - Firmware root: `firmware/`

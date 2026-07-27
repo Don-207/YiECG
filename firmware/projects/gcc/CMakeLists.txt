@@ -93,7 +93,7 @@ set(YIECG_SOURCES
     "${YICORE_ROOT}/subsys/timer/yi_soft_timer.c"
     "${YICORE_ROOT}/ports/rtt/yi_rtt.c"
     "${YICORE_ROOT}/third_party/RTT/SEGGER_RTT.c"
-    "${YICORE_ROOT}/third_party/lwrb/src/lwrb/lwrb.c"
+    "${YICORE_ROOT}/third_party/lwrb/lwrb/src/lwrb/lwrb.c"
     "${GENERATED_ROOT}/yi_generated.c"
     "${GENERATED_ROOT}/yi_build_info.c"
 )
@@ -106,7 +106,7 @@ endif()
 
 add_executable("yiecg-${YIECG_IMAGE}.elf" ${YIECG_SOURCES})
 target_compile_definitions("yiecg-${YIECG_IMAGE}.elf" PRIVATE
-    USE_HAL_DRIVER STM32F103xE)
+    USE_HAL_DRIVER STM32F103xE LWRB_DISABLE_ATOMIC)
 target_include_directories("yiecg-${YIECG_IMAGE}.elf" PRIVATE
     "${COMMON_ROOT}/Core/Inc"
     "${IMAGE_ROOT}/App"
@@ -136,7 +136,7 @@ target_include_directories("yiecg-${YIECG_IMAGE}.elf" PRIVATE
     "${YICORE_ROOT}/ports/rtt"
     "${YICORE_ROOT}/soc/st/stm32/stm32f1"
     "${YICORE_ROOT}/third_party/RTT"
-    "${YICORE_ROOT}/third_party/lwrb/src/include"
+    "${YICORE_ROOT}/third_party/lwrb/lwrb/src/include"
 )
 
 target_compile_options("yiecg-${YIECG_IMAGE}.elf" PRIVATE

@@ -338,9 +338,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>USE_HAL_DRIVER,STM32F103xE</Define>
+              <Define>USE_HAL_DRIVER,STM32F103xE,LWRB_DISABLE_ATOMIC</Define>
               <Undefine></Undefine>
-              <IncludePath>../../common/Core/Inc;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../YiCore/vendor/st/cmsis/Device/ST/STM32F1xx/Include;../../../YiCore/vendor/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../images/application/generated;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/src/include</IncludePath>
+              <IncludePath>../../common/Core/Inc;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../YiCore/vendor/st/cmsis/Device/ST/STM32F1xx/Include;../../../YiCore/vendor/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../images/application/generated;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/lwrb/src/include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -870,7 +870,7 @@
             <File>
               <FileName>lwrb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\lwrb\src\lwrb\lwrb.c</FilePath>
+              <FilePath>..\..\..\YiCore\third_party\lwrb\lwrb\src\lwrb\lwrb.c</FilePath>
             </File>
           </Files>
         </Group>
