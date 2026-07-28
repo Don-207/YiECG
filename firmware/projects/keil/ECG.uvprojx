@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xE,LWRB_DISABLE_ATOMIC</Define>
               <Undefine></Undefine>
-              <IncludePath>../../common/Core/Inc;../../images/application/App;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../YiCore/vendor/st/cmsis/Device/ST/STM32F1xx/Include;../../../YiCore/vendor/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../images/application/generated;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/subsys/partition;../../../YiCore/subsys/boot/mcuboot;../../../YiCore/subsys/boot/mcuboot/include;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/lwrb/src/include</IncludePath>
+              <IncludePath>../../common/Core/Inc;../../images/application/App;../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../modules/hal/st/cmsis/Device/ST/STM32F1xx/Include;../../../modules/hal/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../images/application/generated;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/subsys/partition;../../../YiCore/subsys/boot/mcuboot;../../../YiCore/subsys/boot/mcuboot/include;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/lwrb/src/include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -437,27 +437,27 @@
             <File>
               <FileName>stm32f1xx_hal_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_spi.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_spi.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_i2c.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_i2c.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_can.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_can.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_can.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_gpio_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio_ex.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_tim.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -513,7 +513,7 @@
             <File>
               <FileName>stm32f1xx_hal_tim_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim_ex.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_tim_ex.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>
@@ -569,57 +569,57 @@
             <File>
               <FileName>stm32f1xx_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_rcc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_rcc_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc_ex.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_rcc_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_gpio.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_dma.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_dma.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_cortex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_cortex.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_cortex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_pwr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_pwr.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_pwr.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_flash_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash_ex.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_flash_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_exti.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_exti.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_exti.c</FilePath>
             </File>
             <File>
               <FileName>stm32f1xx_hal_uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_uart.c</FilePath>
+              <FilePath>../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Src/stm32f1xx_hal_uart.c</FilePath>
               <FileOption>
                 <CommonProperty>
                   <UseCPPCompiler>2</UseCPPCompiler>

@@ -19,6 +19,8 @@ firmware/               Shared firmware plus application/bootloader/test images
 boards/ECG-Board/       Product PCB DeviceTree description
 Tools/ECGMonitor/       Qt host application, tests, captures, and runtime
 YiCore/                 Shared framework pinned as a Git submodule
+modules/hal/st/         Generated workspace checkout of YiHAL-ST
+yi-manifest.yml         Reproducible external-module declaration
 ```
 
 ## Clone
@@ -31,13 +33,24 @@ For an existing checkout:
 
 ```powershell
 git submodule update --init --recursive
+.\yi.cmd update
+```
+
+`yi update` checks out YiHAL-ST at the revision pinned by
+`yi-manifest.yml`. The generated `modules/` directory is not committed to the
+product repository. Refresh the lock file after intentionally changing a
+module revision:
+
+```powershell
+.\yi.cmd manifest freeze
 ```
 
 ## Firmware build
 
 Open `firmware/projects/keil/ECG.uvprojx` with Keil MDK-ARM and build the
 `ECG` target. The production application references shared sources and
-generators below the pinned `YiCore/` submodule.
+generators below the pinned `YiCore/` submodule and ST device support below
+`modules/hal/st/`.
 
 GCC uses one CMake entry and selects only the image delta:
 

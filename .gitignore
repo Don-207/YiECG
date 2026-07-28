@@ -15,6 +15,7 @@ firmware/projects/keil/MCUboot/
 firmware/projects/keil/JLinkLog.txt
 firmware/projects/keil/JLinkSettings.ini
 /applications/
+/modules/
 /firmware/application/
 Tools/**/build*/
 __pycache__/
