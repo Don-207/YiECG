@@ -3,7 +3,7 @@
  * @brief ECG host protocol command builder and response stream parser.
  * @author Don
  * @date 2026-07-27
- * @version 1.1.0
+ * @version 1.2.0
  */
 
 #pragma once
@@ -51,6 +51,13 @@ public:
      * @return Complete command including CRC.
      */
     static QByteArray makeCommand(quint8 type, quint8 value, quint8 index);
+
+    /**
+     * @brief Build the 0xFD command that switches the board to upgrade mode.
+     * @param index Host message index echoed by the board.
+     * @return Complete 12-byte command including the 0x332211 marker and CRC.
+     */
+    static QByteArray makeUpgradeCommand(quint8 index);
 
     /** @brief Return the number of rejected CRCs. */
     quint64 crcErrors() const { return m_crcErrors; }

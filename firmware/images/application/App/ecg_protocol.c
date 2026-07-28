@@ -3,7 +3,7 @@
  * @brief ECG serial protocol parsing and response packet generation.
  * @author Don
  * @date 2026-07-27
- * @version 1.1.0
+ * @version 1.2.0
  */
 
 #include "ecg_protocol.h"
@@ -232,9 +232,11 @@ bool ecg_protocol_parse_byte(ecg_protocol_parser_t *parser,
     command->message_index = parser->packet[5];
     command->type = parser->packet[6];
     command->value = parser->packet[7];
+    memcpy(command->reserved, &parser->packet[7], sizeof(command->reserved));
     ecg_protocol_parser_init(parser);
     return (command->type == ECG_PROTOCOL_HEARTBEAT) ||
            (command->type == ECG_PROTOCOL_CONTROL) ||
+           (command->type == ECG_PROTOCOL_UPGRADE) ||
            (command->type == ECG_PROTOCOL_VERSION);
 }
 
@@ -251,6 +253,18 @@ int ecg_protocol_send_ack(yi_device_t *uart,
     ecg_packet_begin(packet, sizeof(packet), message_index);
     packet[6] = response_type;
     memset(&packet[7], 0xFF, 3U);
+    return ecg_packet_send(uart, packet, sizeof(packet));
+}
+
+int ecg_protocol_send_upgrade_ack(yi_device_t *uart,
+                                  uint8_t message_index,
+                                  bool accepted)
+{
+    uint8_t packet[ECG_PACKET_OVERHEAD + ECG_ACK_DATA_LENGTH]; /**< Upgrade-entry response. */
+
+    ecg_packet_begin(packet, sizeof(packet), message_index);
+    packet[6] = ECG_PROTOCOL_UPGRADE;
+    memset(&packet[7], accepted ? 0x00 : 0xFF, 3U);
     return ecg_packet_send(uart, packet, sizeof(packet));
 }
 

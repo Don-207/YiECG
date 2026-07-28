@@ -3,7 +3,7 @@
  * @brief ECG acquisition, command parsing, and controlled upload service.
  * @author Don
  * @date 2026-07-27
- * @version 1.1.0
+ * @version 1.2.0
  */
 
 #include "ecg_service.h"
@@ -31,6 +31,7 @@ static yi_uart_dma_lwrb_t ecg_rx; /**< DMA-to-ring UART receive context. */
 static uint8_t ecg_rx_dma_buffer[ECG_RX_DMA_BUFFER_SIZE]; /**< Circular DMA storage. */
 static uint8_t ecg_rx_ring_buffer[ECG_RX_RING_BUFFER_SIZE]; /**< Parsed-command staging ring. */
 static ecg_protocol_parser_t ecg_parser; /**< Streaming host packet parser state. */
+static bool ecg_upgrade_mode; /**< Routes shared UART bytes exclusively to the updater. */
 
 /**
  * @brief Execute one validated host command and transmit its response.
@@ -71,6 +72,28 @@ static void ecg_service_handle_command(const ecg_protocol_command_t *command)
                                                command->message_index);
             break;
 
+        case ECG_PROTOCOL_UPGRADE:
+        {
+            bool accepted = (command->reserved[0] == 0x11U) &&
+                            (command->reserved[1] == 0x22U) &&
+                            (command->reserved[2] == 0x33U); /**< Validate 0x332211 marker. */
+            result = ecg_protocol_send_upgrade_ack(ecg_uart,
+                                                   command->message_index,
+                                                   accepted);
+            if(accepted && (result == 0))
+            {
+                ecg_upload_enabled = false;
+                ecg_decimation = 0U;
+                ecg_upgrade_mode = true;
+                ecg_protocol_parser_init(&ecg_parser);
+            }
+            else if(!accepted)
+            {
+                ecg_stats.protocol_errors++;
+            }
+            break;
+        }
+
         default:
             ecg_stats.protocol_errors++;
             return;
@@ -100,8 +123,11 @@ static void ecg_service_process_commands(void)
         for(uint32_t index = 0U; index < count; index++) /**< Feed each received byte. */
         {
             ecg_protocol_command_t command; /**< Command produced by the streaming parser. */
-            ecg_update_service_feed(bytes[index]);
-            if(ecg_protocol_parse_byte(&ecg_parser, bytes[index], &command))
+            if(ecg_upgrade_mode)
+            {
+                ecg_update_service_feed(bytes[index]);
+            }
+            else if(ecg_protocol_parse_byte(&ecg_parser, bytes[index], &command))
             {
                 ecg_service_handle_command(&command);
             }
@@ -115,6 +141,7 @@ int ecg_service_init(void)
     ecg_uart = yi_device_get("usart1");
     ecg_decimation = 0U;
     ecg_upload_enabled = false;
+    ecg_upgrade_mode = false;
     memset(&ecg_stats, 0, sizeof(ecg_stats));
     ecg_protocol_parser_init(&ecg_parser);
 
@@ -145,7 +172,7 @@ void ecg_service_process(void)
         yi_device_is_ready(ecg_uart) &&
         (yi_uart_dma_lwrb_overrun(&ecg_rx, false) == 0U));
 
-    if(ecg_update_service_active())
+    if(ecg_upgrade_mode)
     {
         ecg_upload_enabled = false;
         ecg_decimation = 0U;

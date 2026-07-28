@@ -35,6 +35,8 @@ Version: 1.0.0
 - ECG control: `0x01`; value `0x00` stops upload and `0x01` starts upload.
 - ECG data response: `0x02`, complete frame length 16 bytes.
 - Version query/response: `0xFF`, complete response length 44 bytes.
+- Upgrade entry: `0xFD`; request data `11 22 33`, success response data
+  `00 00 00`, and failure response data `FF FF FF`.
 - ECG upload is disabled after reset and starts only after the control command.
 
 ## Upgrade architecture
@@ -49,9 +51,10 @@ Version: 1.0.0
 - A downloaded image is requested as a test swap. The application confirms it
   after five seconds of healthy UART DMA operation; otherwise MCUboot rolls it
   back on the next boot.
-- The legacy `55 AA` UART upgrade protocol remains supported alongside the
-  ECG `AA 55` protocol: query, begin, sequential write, finish, status, reboot,
-  package CRC, image CRC, hardware/version policy, and page-level resume.
+- After a valid ECG `0xFD` command, USART1 switches exclusively to the
+  `AA 55` UART upgrade protocol: query, begin, sequential write, finish,
+  status, reboot, package CRC, image CRC, hardware/version policy, and
+  page-level resume. Normal ECG parsing resumes only after reset.
 - Upgrade policy and persistence are reusable YiCore modules under
   `YiCore/subsys/boot/mcuboot/`; the product UART adapter remains in
   `firmware/images/application/App/`.

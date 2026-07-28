@@ -3,7 +3,7 @@
  * @brief ECG serial protocol parser and response interface.
  * @author Don
  * @date 2026-07-27
- * @version 1.1.0
+ * @version 1.2.0
  */
 
 #ifndef ECG_PROTOCOL_H
@@ -23,6 +23,7 @@ typedef enum
     ECG_PROTOCOL_HEARTBEAT = 0x00U, /**< Heartbeat request/response type. */
     ECG_PROTOCOL_CONTROL = 0x01U, /**< ECG upload control request/response type. */
     ECG_PROTOCOL_DATA = 0x02U, /**< Unsolicited ECG sample response type. */
+    ECG_PROTOCOL_UPGRADE = 0xFDU, /**< Enter the exclusive firmware-upgrade flow. */
     ECG_PROTOCOL_VERSION = 0xFFU /**< Firmware version request/response type. */
 } ecg_protocol_type_t;
 
@@ -30,6 +31,7 @@ typedef struct
 {
     uint8_t type; /**< Decoded command type. */
     uint8_t value; /**< Control value at data offset 1; zero for other commands. */
+    uint8_t reserved[3]; /**< Remaining command bytes used by upgrade authorization. */
     uint8_t message_index; /**< Request index echoed by the response. */
 } ecg_protocol_command_t;
 
@@ -67,6 +69,17 @@ bool ecg_protocol_parse_byte(ecg_protocol_parser_t *parser,
 int ecg_protocol_send_ack(yi_device_t *uart,
                           uint8_t message_index,
                           uint8_t response_type);
+
+/**
+ * @brief Send the four-byte response to an upgrade-entry command.
+ * @param uart UART device used for the response.
+ * @param message_index Request index echoed by the response.
+ * @param accepted True to return 0x000000, false to return 0xFFFFFF.
+ * @return Zero on success, otherwise -1.
+ */
+int ecg_protocol_send_upgrade_ack(yi_device_t *uart,
+                                  uint8_t message_index,
+                                  bool accepted);
 
 /**
  * @brief Send the fixed-width application and bootloader version response.

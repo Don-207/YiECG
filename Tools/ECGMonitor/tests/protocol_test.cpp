@@ -3,7 +3,7 @@
  * @brief ECG host command and response protocol regression tests.
  * @author Don
  * @date 2026-07-27
- * @version 1.1.0
+ * @version 1.2.0
  */
 
 #include "../src/ecgprotocol.h"
@@ -56,6 +56,14 @@ int main(int argc, char **argv)
     assert(quint8(start[4]) == 0x04 && quint8(start[5]) == 9);
     assert(quint8(start[6]) == 0x01 && quint8(start[7]) == 0x01);
     assert(EcgProtocol::crc16(start.left(10)) == readLe16(start.constData() + 10));
+
+    const QByteArray upgrade = EcgProtocol::makeUpgradeCommand(11);
+    assert(upgrade.size() == 12);
+    assert(quint8(upgrade[5]) == 11 && quint8(upgrade[6]) == 0xFD);
+    assert(quint8(upgrade[7]) == 0x11 && quint8(upgrade[8]) == 0x22);
+    assert(quint8(upgrade[9]) == 0x33);
+    assert(EcgProtocol::crc16(upgrade.left(10)) ==
+           readLe16(upgrade.constData() + 10));
 
     QByteArray version("\xAA\x55", 2);
     appendLe16(version, 44);

@@ -3,7 +3,7 @@
  * @brief ECG host protocol command builder and response stream parser.
  * @author Don
  * @date 2026-07-27
- * @version 1.1.0
+ * @version 1.2.0
  */
 
 #include "ecgprotocol.h"
@@ -15,6 +15,7 @@ constexpr int VersionFrameLength = 44; /**< Fields through byte 41 plus two-byte
 constexpr quint8 ResponseHead = 0x84; /**< ECG slave-to-host message header. */
 constexpr quint8 EcgDataType = 0x02; /**< Unsolicited ECG response type. */
 constexpr quint8 VersionType = 0xFF; /**< Version query response type. */
+constexpr quint8 UpgradeType = 0xFD; /**< Upgrade-mode entry command and response. */
 
 /**
  * @brief Decode a protocol little-endian 16-bit value.
@@ -120,7 +121,8 @@ QVector<EcgFrame> EcgProtocol::feed(const QByteArray &bytes)
             version.buildDate = fixedText(packet, 23, 11);
             version.buildTime = fixedText(packet, 34, 8);
             m_versions.push_back(version);
-        } else if (!((type == 0x00U || type == 0x01U) &&
+        } else if (!((type == 0x00U || type == 0x01U ||
+                      type == UpgradeType) &&
                      length == CommandLength)) {
             ++m_formatErrors;
         }
@@ -149,6 +151,23 @@ QByteArray EcgProtocol::makeCommand(quint8 type, quint8 value, quint8 index)
     packet.append(char(value));
     packet.append(char(0x00U));
     packet.append(char(0x00U));
+    appendLe16(packet, crc16(packet));
+    return packet;
+}
+
+QByteArray EcgProtocol::makeUpgradeCommand(quint8 index)
+{
+    QByteArray packet; /**< Complete upgrade-entry command. */
+    packet.reserve(CommandLength);
+    packet.append(char(0xAAU));
+    packet.append(char(0x55U));
+    appendLe16(packet, CommandLength);
+    packet.append(char(0x04U));
+    packet.append(char(index));
+    packet.append(char(UpgradeType));
+    packet.append(char(0x11U));
+    packet.append(char(0x22U));
+    packet.append(char(0x33U));
     appendLe16(packet, crc16(packet));
     return packet;
 }
