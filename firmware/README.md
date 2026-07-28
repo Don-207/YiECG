@@ -35,6 +35,14 @@ cmake --build firmware/build/gcc-application
 When GCC is not on `PATH`, additionally set `ARM_GCC_ROOT` and, if required by
 the distribution, `ARM_GCC_PREFIX`.
 
-All three images currently use the standalone address `0x08000000`. The
-bootloader is only a scaffold; application relocation must be introduced
-together with a reviewed flash partition and boot policy.
+The application links its vector table at `0x0800C200`, behind MCUboot's
+512-byte primary-slot image header. Package its raw `.bin` with imgtool before
+flashing or delivering it to the secondary slot. This configuration uses a
+SHA-256 integrity TLV without a signing key.
+
+Keil/ARMClang is the primary firmware toolchain. Build the application with
+`projects/keil/ECG.uvprojx` and MCUboot with
+`projects/keil/MCUboot.uvprojx`; GCC remains a secondary validation path.
+The application post-build generates `ECG.factory.bin/.hex` for direct
+primary-slot programming and `ECG.upgrade.bin` for UART upgrades. Use
+`projects/jlink/flash-yiecg.jlink` to program Bootloader and App together.

@@ -1,0 +1,15 @@
+// File: flash-yiecg.jlink
+// Function: Program YiECG MCUboot and confirmed application images.
+// Author: Don
+// Date: 2026-07-28
+// Version: 1.0.0
+device STM32F103RC
+si SWD
+speed 4000
+r
+h
+loadfile firmware/projects/keil/MCUboot/MCUboot.hex
+loadfile firmware/projects/keil/ECG/ECG.factory.bin, 0x0800C000
+r
+g
+exit

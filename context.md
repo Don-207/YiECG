@@ -18,9 +18,10 @@ Version: 1.0.0
 - Board: `boards/ECG-Board/`
 - Firmware root: `firmware/`
 - Production image: `firmware/images/application/`
-- Bootloader scaffold: `firmware/images/bootloader/`
+- Bootloader image configuration: `firmware/images/bootloader/`
 - Board-test image: `firmware/images/test/`
 - Keil application project: `firmware/projects/keil/ECG.uvprojx`
+- Keil bootloader project: `firmware/projects/keil/MCUboot.uvprojx`
 - GCC entry: `firmware/projects/gcc/CMakeLists.txt`
 - Host application: `Tools/ECGMonitor/`
 
@@ -36,12 +37,37 @@ Version: 1.0.0
 - Version query/response: `0xFF`, complete response length 44 bytes.
 - ECG upload is disabled after reset and starts only after the control command.
 
+## Upgrade architecture
+
+- MCUboot uses scratch swap, not overwrite-only.
+- Flash layout: boot `0x08000000+0xC000`, primary `0x0800C000+0x18000`,
+  secondary `0x08024000+0x18000`, update state
+  `0x0803C000+0x3000`, scratch `0x0803F000+0x1000`.
+- The MCUboot-formatted application starts at `0x0800C000`; its 512-byte header
+  precedes the vector table at `0x0800C200`. One erase page is reserved for
+  the slot trailer.
+- A downloaded image is requested as a test swap. The application confirms it
+  after five seconds of healthy UART DMA operation; otherwise MCUboot rolls it
+  back on the next boot.
+- The legacy `55 AA` UART upgrade protocol remains supported alongside the
+  ECG `AA 55` protocol: query, begin, sequential write, finish, status, reboot,
+  package CRC, image CRC, hardware/version policy, and page-level resume.
+- Upgrade policy and persistence are reusable YiCore modules under
+  `YiCore/subsys/boot/mcuboot/`; the product UART adapter remains in
+  `firmware/images/application/App/`.
+- This product intentionally uses no signing key. MCUboot checks SHA-256
+  integrity but does not authenticate the firmware producer.
+
 ## Validation
 
-- Keil application: 0 errors, 0 warnings.
-- Keil application: Code 36,010; RO 1,474; RW 468; ZI 3,220 bytes.
-- GCC application: text 37,612; data 476; bss 3,752 bytes.
-- GCC bootloader scaffold: text 24,092; data 236; bss 3,256 bytes.
+- Keil application with update service: Code 43,080; RO 1,520; RW 468;
+  ZI 5,012 bytes; 0 errors and 0 warnings.
+- Keil MCUboot: Code 39,914; RO 1,310; RW 240; ZI 5,800 bytes;
+  0 errors and 0 warnings.
+- GCC application with update service: text 24,600; data 484; bss 5,952 bytes.
+- GCC MCUboot without keys/Newlib/heap: text 20,336; data 236;
+  bss 5,800 bytes.
+- Signed application verification and legacy package generation: passed.
 - GCC board test: text 24,868; data 236; bss 3,280 bytes.
 - Qt protocol test: passed.
 - ECG simulator: COM6, 60 BPM, five leads connected.
@@ -57,11 +83,12 @@ Version: 1.0.0
 - Product-only code stays in this repository.
 - Shared MCU/HAL code stays once under `firmware/common/`; each image contains
   only its own entry, DTS, version, and image-specific logic.
-- All three GCC images currently link as standalone images at `0x08000000`.
-  Do not relocate the application until the flash partition and boot policy
-  have been reviewed.
+- The application links in MCUboot primary slot 0; bootloader links at
+  `0x08000000`; the board-test image remains standalone.
 - Shared framework changes go to YiCore and enter YiECG only by updating the
   tested submodule commit.
 - New files include function, author Don, date, and version headers.
 - New functions and variables require meaningful comments.
+- Keil/ARMClang is the primary firmware toolchain; GCC is retained for
+  secondary validation.
 

@@ -3,6 +3,10 @@
 /include/ "app-pinctrl.dtsi"
 /include/ "app-devices.dtsi"
 
+&bootloader {
+    status = "okay";
+};
+
 /*
  * Application device selection.
  *

@@ -11,6 +11,9 @@ firmware/projects/keil/**/RTE/
 firmware/projects/keil/**/*.uvoptx
 firmware/projects/keil/**/*.uvguix.*
 firmware/projects/keil/ECG/
+firmware/projects/keil/MCUboot/
+firmware/projects/keil/JLinkLog.txt
+firmware/projects/keil/JLinkSettings.ini
 /applications/
 /firmware/application/
 Tools/**/build*/

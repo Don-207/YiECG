@@ -39,8 +39,14 @@ execute_process(
     COMMAND_ERROR_IS_FATAL ANY
 )
 
+set(YIECG_MAIN_SOURCE "${IMAGE_ROOT}/main.c")
+if(YIECG_IMAGE STREQUAL "bootloader")
+    set(YIECG_MAIN_SOURCE
+        "${YICORE_ROOT}/applications/mcuboot-stm32f103/Core/Src/main.c")
+endif()
+
 set(YIECG_SOURCES
-    "${IMAGE_ROOT}/main.c"
+    "${YIECG_MAIN_SOURCE}"
     "${COMMON_ROOT}/Core/Src/gpio.c"
     "${COMMON_ROOT}/Core/Src/stm32f1xx_it.c"
     "${COMMON_ROOT}/Core/Src/stm32f1xx_hal_msp.c"
@@ -68,6 +74,7 @@ set(YIECG_SOURCES
     "${YICORE_ROOT}/drivers/led/yi_led.c"
     "${YICORE_ROOT}/drivers/uart/yi_uart_dma_lwrb.c"
     "${YICORE_ROOT}/drivers/flash/yi_flash.c"
+    "${YICORE_ROOT}/subsys/partition/yi_partition.c"
     "${YICORE_ROOT}/drivers/eeprom/yi_eeprom.c"
     "${YICORE_ROOT}/drivers/eeprom/at24c02/yi_at24c02.c"
     "${YICORE_ROOT}/drivers/spi/yi_spi.c"
@@ -101,7 +108,36 @@ set(YIECG_SOURCES
 if(YIECG_IMAGE STREQUAL "application")
     list(APPEND YIECG_SOURCES
         "${IMAGE_ROOT}/App/ecg_service.c"
-        "${IMAGE_ROOT}/App/ecg_protocol.c")
+        "${IMAGE_ROOT}/App/ecg_protocol.c"
+        "${IMAGE_ROOT}/App/ecg_update_service.c"
+        "${YICORE_ROOT}/subsys/boot/mcuboot/yi_mcuboot_upgrade.c"
+        "${YICORE_ROOT}/subsys/boot/mcuboot/yi_mcuboot_update.c")
+endif()
+
+if(YIECG_IMAGE STREQUAL "bootloader")
+    set(MCUBOOT_ROOT "${YICORE_ROOT}/third_party/mcuboot")
+    list(APPEND YIECG_SOURCES
+        "${YICORE_ROOT}/applications/mcuboot-stm32f103/Core/Src/yi_mcuboot_board.c"
+        "${YICORE_ROOT}/subsys/boot/mcuboot/yi_mcuboot_flash_map.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/boot_record.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/bootutil_img_hash.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/bootutil_img_security_cnt.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/bootutil_misc.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/bootutil_area.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/bootutil_loader.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/bootutil_public.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/caps.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/encrypted.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/fault_injection_hardening.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/image_validate.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/loader.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/swap_misc.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/swap_scratch.c"
+        "${MCUBOOT_ROOT}/boot/bootutil/src/tlv.c"
+        "${MCUBOOT_ROOT}/ext/tinycrypt/lib/source/sha256.c"
+        "${MCUBOOT_ROOT}/ext/tinycrypt/lib/source/utils.c")
+    list(APPEND YIECG_SOURCES
+        "${YICORE_ROOT}/subsys/boot/mcuboot/yi_mcuboot_runtime.c")
 endif()
 
 add_executable("yiecg-${YIECG_IMAGE}.elf" ${YIECG_SOURCES})
@@ -133,22 +169,55 @@ target_include_directories("yiecg-${YIECG_IMAGE}.elf" PRIVATE
     "${YICORE_ROOT}/subsys/console"
     "${YICORE_ROOT}/subsys/log"
     "${YICORE_ROOT}/subsys/timer"
+    "${YICORE_ROOT}/subsys/partition"
+    "${YICORE_ROOT}/subsys/boot/mcuboot"
+    "${YICORE_ROOT}/subsys/boot/mcuboot/include"
     "${YICORE_ROOT}/ports/rtt"
     "${YICORE_ROOT}/soc/st/stm32/stm32f1"
     "${YICORE_ROOT}/third_party/RTT"
     "${YICORE_ROOT}/third_party/lwrb/lwrb/src/include"
 )
 
+if(YIECG_IMAGE STREQUAL "bootloader")
+    target_compile_definitions("yiecg-${YIECG_IMAGE}.elf" PRIVATE NDEBUG)
+    target_include_directories("yiecg-${YIECG_IMAGE}.elf" PRIVATE
+        "${YICORE_ROOT}/applications/mcuboot-stm32f103/Core/Inc"
+        "${YICORE_ROOT}/third_party/mcuboot/boot/bootutil/include"
+        "${YICORE_ROOT}/third_party/mcuboot/boot/bootutil/src"
+        "${YICORE_ROOT}/third_party/mcuboot/ext/tinycrypt/lib/include"
+        "${YICORE_ROOT}/third_party/mcuboot/ext/mbedtls/include")
+endif()
+
 target_compile_options("yiecg-${YIECG_IMAGE}.elf" PRIVATE
     -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
-    -ffunction-sections -fdata-sections -fno-common
+    -Os -ffunction-sections -fdata-sections -fno-common
     -Wall -Wextra)
+set(YIECG_LINKER_SCRIPT
+    "${YIECG_ROOT}/firmware/linker/gcc/stm32f103xe-standalone.ld")
+if(YIECG_IMAGE STREQUAL "application")
+    set(YIECG_LINKER_SCRIPT
+        "${YIECG_ROOT}/firmware/linker/gcc/app-slot0-stm32f103xe.ld")
+endif()
+if(YIECG_IMAGE STREQUAL "bootloader")
+    set(YIECG_LINKER_SCRIPT
+        "${YICORE_ROOT}/linker/gcc/mcuboot-stm32f103xe.ld")
+endif()
+set_property(TARGET "yiecg-${YIECG_IMAGE}.elf" PROPERTY
+    LINK_DEPENDS "${YIECG_LINKER_SCRIPT}")
+
 target_link_options("yiecg-${YIECG_IMAGE}.elf" PRIVATE
     -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
-    -T"${YIECG_ROOT}/firmware/linker/gcc/stm32f103xe-standalone.ld"
+    -T${YIECG_LINKER_SCRIPT}
     -Wl,--gc-sections
-    -Wl,-Map="${CMAKE_BINARY_DIR}/yiecg-${YIECG_IMAGE}.map"
+    -Wl,-Map=${CMAKE_BINARY_DIR}/yiecg-${YIECG_IMAGE}.map
     --specs=nosys.specs)
+
+if(YIECG_IMAGE STREQUAL "bootloader")
+    target_compile_options("yiecg-${YIECG_IMAGE}.elf" PRIVATE
+        $<$<COMPILE_LANGUAGE:C>:-fno-builtin>)
+    target_link_options("yiecg-${YIECG_IMAGE}.elf" PRIVATE
+        -nostdlib -Wl,--start-group -lgcc -Wl,--end-group)
+endif()
 
 add_custom_command(TARGET "yiecg-${YIECG_IMAGE}.elf" POST_BUILD
     COMMAND "${CMAKE_OBJCOPY}" -O ihex
@@ -159,3 +228,25 @@ add_custom_command(TARGET "yiecg-${YIECG_IMAGE}.elf" POST_BUILD
             "${CMAKE_BINARY_DIR}/yiecg-${YIECG_IMAGE}.bin"
     COMMAND "${CMAKE_SIZE}" "$<TARGET_FILE:yiecg-${YIECG_IMAGE}.elf>"
 )
+
+if(YIECG_IMAGE STREQUAL "application")
+    file(READ "${IMAGE_ROOT}/VERSION" YIECG_APPLICATION_VERSION)
+    string(STRIP "${YIECG_APPLICATION_VERSION}" YIECG_APPLICATION_VERSION)
+    add_custom_command(TARGET "yiecg-${YIECG_IMAGE}.elf" POST_BUILD
+        COMMAND "${Python3_EXECUTABLE}"
+            "${YICORE_ROOT}/third_party/mcuboot/scripts/imgtool.py" sign
+            --header-size 0x200
+            --align 2
+            --slot-size 0x18000
+            --version "${YIECG_APPLICATION_VERSION}"
+            --pad-header
+            "${CMAKE_BINARY_DIR}/yiecg-${YIECG_IMAGE}.bin"
+            "${CMAKE_BINARY_DIR}/yiecg-${YIECG_IMAGE}.mcuboot.bin"
+        COMMAND "${Python3_EXECUTABLE}"
+            "${YICORE_ROOT}/scripts/yi_mcuboot_package.py"
+            --input "${CMAKE_BINARY_DIR}/yiecg-${YIECG_IMAGE}.mcuboot.bin"
+            --output "${CMAKE_BINARY_DIR}/yiecg-${YIECG_IMAGE}.upgrade.bin"
+            --hardware-id 1
+            --version "${YIECG_APPLICATION_VERSION}"
+        VERBATIM)
+endif()

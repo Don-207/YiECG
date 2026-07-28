@@ -80,9 +80,9 @@
             <nStopB2X>0</nStopB2X>
           </BeforeMake>
           <AfterMake>
-            <RunUserProg1>0</RunUserProg1>
-            <RunUserProg2>1</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
+            <RunUserProg1>1</RunUserProg1>
+            <RunUserProg2>0</RunUserProg2>
+            <UserProg1Name>python ..\..\scripts\yi_keil_mcuboot_postbuild.py --axf .\ECG\ECG.axf --output-dir .\ECG --version-file ..\..\images\application\VERSION</UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xE,LWRB_DISABLE_ATOMIC</Define>
               <Undefine></Undefine>
-              <IncludePath>../../common/Core/Inc;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../YiCore/vendor/st/cmsis/Device/ST/STM32F1xx/Include;../../../YiCore/vendor/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../images/application/generated;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/lwrb/src/include</IncludePath>
+              <IncludePath>../../common/Core/Inc;../../images/application/App;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../YiCore/vendor/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../YiCore/vendor/st/cmsis/Device/ST/STM32F1xx/Include;../../../YiCore/vendor/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../images/application/generated;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/subsys/partition;../../../YiCore/subsys/boot/mcuboot;../../../YiCore/subsys/boot/mcuboot/include;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/lwrb/src/include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -408,6 +408,11 @@
               <FileName>ecg_protocol.c</FileName>
               <FileType>1</FileType>
               <FilePath>../../images/application/App/ecg_protocol.c</FilePath>
+            </File>
+            <File>
+              <FileName>ecg_update_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../../images/application/App/ecg_update_service.c</FilePath>
             </File>
             <File>
               <FileName>gpio.c</FileName>
@@ -846,6 +851,21 @@
               <FileName>yi_soft_timer.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\YiCore\subsys\timer\yi_soft_timer.c</FilePath>
+            </File>
+            <File>
+              <FileName>yi_partition.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\YiCore\subsys\partition\yi_partition.c</FilePath>
+            </File>
+            <File>
+              <FileName>yi_mcuboot_upgrade.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\YiCore\subsys\boot\mcuboot\yi_mcuboot_upgrade.c</FilePath>
+            </File>
+            <File>
+              <FileName>yi_mcuboot_update.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\YiCore\subsys\boot\mcuboot\yi_mcuboot_update.c</FilePath>
             </File>
           </Files>
         </Group>

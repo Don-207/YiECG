@@ -12,14 +12,15 @@
 #include <string.h>
 
 #include "ecg_protocol.h"
+#include "ecg_update_service.h"
 #include "yi_ads1298.h"
 #include "yi_device.h"
 #include "yi_uart_dma_lwrb.h"
 
 #define ECG_DECIMATION 5U
-#define ECG_RX_DMA_BUFFER_SIZE 64U
-#define ECG_RX_RING_BUFFER_SIZE 128U
-#define ECG_RX_PROCESS_CHUNK_SIZE 32U
+#define ECG_RX_DMA_BUFFER_SIZE 512U
+#define ECG_RX_RING_BUFFER_SIZE 1024U
+#define ECG_RX_PROCESS_CHUNK_SIZE 128U
 
 static yi_device_t *ecg_ads1298; /**< ADS1298 device used for acquisition. */
 static yi_device_t *ecg_uart; /**< USART device shared by commands and responses. */
@@ -99,6 +100,7 @@ static void ecg_service_process_commands(void)
         for(uint32_t index = 0U; index < count; index++) /**< Feed each received byte. */
         {
             ecg_protocol_command_t command; /**< Command produced by the streaming parser. */
+            ecg_update_service_feed(bytes[index]);
             if(ecg_protocol_parse_byte(&ecg_parser, bytes[index], &command))
             {
                 ecg_service_handle_command(&command);
@@ -124,6 +126,7 @@ int ecg_service_init(void)
                                sizeof(ecg_rx_dma_buffer),
                                ecg_rx_ring_buffer,
                                sizeof(ecg_rx_ring_buffer)) != 0) ||
+       (ecg_update_service_init(ecg_uart) != 0) ||
        (yi_ads1298_start(ecg_ads1298) != 0) ||
        (yi_ads1298_set_continuous(ecg_ads1298, true) != 0))
     {
@@ -138,6 +141,16 @@ void ecg_service_process(void)
     bool ready; /**< Whether DRDY reported a pending sample. */
 
     ecg_service_process_commands();
+    ecg_update_service_process(
+        yi_device_is_ready(ecg_uart) &&
+        (yi_uart_dma_lwrb_overrun(&ecg_rx, false) == 0U));
+
+    if(ecg_update_service_active())
+    {
+        ecg_upload_enabled = false;
+        ecg_decimation = 0U;
+        return;
+    }
 
     if(yi_ads1298_data_ready(ecg_ads1298, &ready) != 0)
     {
