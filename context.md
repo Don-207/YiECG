@@ -3,7 +3,7 @@ File: context.md
 Function: Provide compact handoff context for the standalone YiECG product.
 Author: Don
 Date: 2026-07-29
-Version: 1.3.0
+Version: 1.4.0
 -->
 
 # YiECG Context
@@ -13,7 +13,7 @@ Version: 1.3.0
 - Local path: `D:\code\mcu\YiECG`
 - Product repository: `Don-207/YiECG`
 - Shared framework: `YiCore/` Git submodule
-- Pinned YiCore commit: `68478de`
+- Pinned YiCore commit: `cf24ffd`
 - External ST module repository: `Don-207/YiHAL-ST`
 - Pinned YiHAL-ST commit: `321117a`
 - Workspace manifest: `yi-manifest.yml`
@@ -63,6 +63,37 @@ Version: 1.3.0
   `C:\Program Files (x86)\Arm\GNU Toolchain mingw-w64-i686-arm-none-eabi\bin`.
 - Qt host builds use `C:\Qt\Tools\mingw1310_64\bin`; this directory and the
   matching Qt runtime `bin` directory must be on `PATH` when invoking Ninja.
+
+## HPMicro SDK integration
+
+- HPM5301 will be integrated by following Zephyr-style separation:
+  application -> YiCore public API -> HPM5300 SoC backend -> official HPM SDK
+  -> hardware.
+- Naming is reserved as vendor `hpmicro`, series/family `hpm5300`, model
+  `hpm5301`, platform ID `hpmicro-hpm5300`, and architecture `riscv`.
+- The private `Don-207/YiHAL-HPMicro` repository has been created at
+  `D:\code\mcu\YiHAL-HPMicro`; its initial commit is `5d8e488`.
+- YiHAL-HPMicro keeps the official
+  `https://github.com/hpmicro/hpm_sdk.git` repository as an unmodified shallow
+  submodule pinned to `88b01b43900d8c30844a1e5cdd3f3b7aff6db40e`.
+- Vendor SDK files belong in the external YiHAL module. YiCore owns RISC-V
+  architecture support, the HPM5300 SoC backend, DeviceTree descriptions,
+  bindings, platform CMake adapter, linker integration, and common driver
+  adaptation. A product repository owns the concrete HPM5301 board wiring,
+  clocks, pin assignments, and enabled devices.
+- Planned YiCore locations include `arch/riscv/`,
+  `soc/hpmicro/hpm5300/`, `dts/riscv/hpmicro/hpm5301/`, and
+  `cmake/platforms/hpmicro-hpm5300.cmake`.
+- Bring-up order is startup/linker and trap handling, system clock/timebase,
+  polling UART console, GPIO/pinmux/clock, timer/flash, then SPI/I2C and
+  advanced interrupt/DMA peripherals. RISC-V ISA/ABI flags must be taken from
+  an official HPM5301 SDK example rather than inferred from a nearby model.
+- No HPM5301 code has been added to YiCore yet. The next step is to register
+  YiHAL-HPMicro in the manifest/SDK registries and establish the minimum
+  HPM5301 build and board target.
+- An interrupted SDK download backup remains outside Git at
+  `D:\code\mcu\YiHAL-HPMicro-partial-backup` and can be removed after confirming
+  it is no longer needed.
 
 ## Protocol
 
@@ -137,6 +168,13 @@ Version: 1.3.0
   `D:\code\qt\FirmwareUpgrade\HEX_TO_MCUBOOT_BIN.md`.
 
 ## Validation
+
+- YiCore `main` at `cf24ffd` is clean, matches `origin/main`, and passed all
+  96 Python unit tests after the other concurrent conversation completed.
+- YiECG commits `8538766` (serial upgrade protocol) and `5e7d158` (YiCore
+  submodule plus context update) were pushed to `origin/main`.
+- YiHAL-HPMicro `main` is clean and pushed; GitHub reports the HPM SDK entry as
+  a submodule at the expected pinned SHA.
 
 - Keil application with update service: Code 43,080; RO 1,520; RW 468;
   ZI 5,012 bytes; 0 errors and 0 warnings.
