@@ -2,8 +2,8 @@
 File: context.md
 Function: Provide compact handoff context for the standalone YiECG product.
 Author: Don
-Date: 2026-07-27
-Version: 1.0.0
+Date: 2026-07-29
+Version: 1.2.0
 -->
 
 # YiECG Context
@@ -13,7 +13,12 @@ Version: 1.0.0
 - Local path: `D:\code\mcu\YiECG`
 - Product repository: `Don-207/YiECG`
 - Shared framework: `YiCore/` Git submodule
-- Pinned YiCore commit: `6853011`
+- Pinned YiCore commit: `68478de`
+- External ST module repository: `Don-207/YiHAL-ST`
+- Pinned YiHAL-ST commit: `321117a`
+- Workspace manifest: `yi-manifest.yml`
+- Generated module checkout: `modules/hal/st/` (ignored by product Git)
+- Unified command entry: `yi.cmd`
 - MCU: STM32F103RCT6
 - Board: `boards/ECG-Board/`
 - Firmware root: `firmware/`
@@ -24,6 +29,29 @@ Version: 1.0.0
 - Keil bootloader project: `firmware/projects/keil/MCUboot.uvprojx`
 - GCC entry: `firmware/projects/gcc/CMakeLists.txt`
 - Host application: `Tools/ECGMonitor/`
+- Firmware upgrade host application: `D:\code\qt\FirmwareUpgrade`
+  (separate local directory, currently not a Git repository)
+
+## Workspace and SDK
+
+- YiCore follows a Zephyr-style application/workspace layout with board
+  selection, platform adapters, manifests, thin applications, and a unified
+  `yi` command.
+- Initialize an existing product checkout with
+  `git submodule update --init --recursive`, then `.\yi.cmd update`.
+- `yi update` materializes repositories pinned by `yi-manifest.yml`;
+  `yi manifest freeze` writes full checked-out SHAs to
+  `yi-manifest.lock.yml`.
+- YiECG GCC and Keil projects both obtain STM32F1 CMSIS, Device, HAL, and LL
+  files from `modules/hal/st`, not from product-local SDK copies.
+- YiHAL-ST preserves upstream ST sources and licenses. YiCore-owned drivers,
+  SoC adaptations, boards, and applications remain outside the SDK repository.
+- The architecture reserves vendor/SoC/platform boundaries for future
+  Gigadevice, HPMicro, and other MCU families.
+- ARM GCC location:
+  `C:\Program Files (x86)\Arm\GNU Toolchain mingw-w64-i686-arm-none-eabi\bin`.
+- Qt host builds use `C:\Qt\Tools\mingw1310_64\bin`; this directory and the
+  matching Qt runtime `bin` directory must be on `PATH` when invoking Ninja.
 
 ## Protocol
 
@@ -55,11 +83,47 @@ Version: 1.0.0
   `AA 55` UART upgrade protocol: query, begin, sequential write, finish,
   status, reboot, package CRC, image CRC, hardware/version policy, and
   page-level resume. Normal ECG parsing resumes only after reset.
+- Before `0xFD` succeeds, received bytes go only to the normal ECG parser.
+  After it succeeds, received bytes go only to the upgrade parser, so the
+  shared `AA 55` header is unambiguous.
+- Upgrade frame: `AA 55 | version | command | sequence | reserved |
+  payload-length-LE16 | payload | CRC16-LE`; version is `0x01`, reserved is
+  zero, maximum payload is 260 bytes, and responses set command bit `0x80`.
+- Upgrade commands: query `0x01`, begin/resume `0x10`, sequential write
+  `0x11`, finish `0x12`, status `0x13`, and reboot `0x14`.
+- WRITE carries a little-endian 32-bit offset followed by at most 256 image
+  bytes. Completed flash pages are checkpointed for resume after reset.
+- The transmitted `yiecg-application.upgrade.bin` contains a 64-byte product
+  package header followed by the MCUboot-formatted image. Hardware ID is `1`.
 - Upgrade policy and persistence are reusable YiCore modules under
   `YiCore/subsys/boot/mcuboot/`; the product UART adapter remains in
   `firmware/images/application/App/`.
 - This product intentionally uses no signing key. MCUboot checks SHA-256
   integrity but does not authenticate the firmware producer.
+
+## Firmware identity and host conversion
+
+- `yi_build_info_t` format version is `2` and its serialized size is 96 bytes.
+- The record retains image, semantic version, build date, and build time, and
+  now embeds `project_name = "YiECG"` and `project_id = 1`.
+- GCC and Keil invoke `yi_build_info_gen.py` with `--project-name YiECG` and
+  `--project-id 1`; the record remains present after HEX-to-MCUboot-BIN
+  conversion.
+- Project identity and hardware compatibility have distinct roles:
+  `project_name/project_id` live inside APP build metadata, while
+  `hardware_id = 1` lives in the 64-byte `upgrade.bin` package header.
+- The Qt `FirmwareUpgrade` tool has a firmware-conversion page that validates
+  Intel HEX records, extracts the APP from `0x0800C200`, generates a 512-byte
+  MCUboot header, appends the SHA-256 TLV, and names output with the firmware
+  version, for example `yiecg-application_v1.0.0.mcuboot.bin`.
+- The conversion and MCU pages display project identity, firmware and MCUboot
+  versions, build date/time, APP/BIN sizes, slot usage, initial stack pointer,
+  reset handler, SHA-256, and digest status.
+- The host accepts only project `YiECG` with project ID `1`; mismatches are
+  rejected before upgrade. The device independently compares the upgrade
+  package `hardware_id` with `ECG_UPDATE_HARDWARE_ID` and rejects a mismatch.
+- Detailed host conversion documentation is stored at
+  `D:\code\qt\FirmwareUpgrade\HEX_TO_MCUBOOT_BIN.md`.
 
 ## Validation
 
@@ -67,12 +131,20 @@ Version: 1.0.0
   ZI 5,012 bytes; 0 errors and 0 warnings.
 - Keil MCUboot: Code 39,914; RO 1,310; RW 240; ZI 5,800 bytes;
   0 errors and 0 warnings.
-- GCC application with update service: text 24,600; data 484; bss 5,952 bytes.
+- GCC application with explicit upgrade mode: text 24,816; data 484;
+  bss 5,952 bytes.
 - GCC MCUboot without keys/Newlib/heap: text 20,336; data 236;
   bss 5,800 bytes.
-- Signed application verification and legacy package generation: passed.
+- MCUboot-formatted application verification and upgrade package generation:
+  passed.
+- Build-info generator unit tests passed for format v2 and project identity.
+- Rebuilt MCUboot BIN contains `application`, version `1.0.0`, project
+  `YiECG`, project ID `1`, and a valid SHA-256 TLV; size is 25,872 bytes.
+- Qt 6.11.1/MSVC 2022 FirmwareUpgrade debug build passed with project-aware
+  HEX/BIN parsing and mismatch rejection.
 - GCC board test: text 24,868; data 236; bss 3,280 bytes.
-- Qt protocol test: passed.
+- Qt ECGMonitor build and protocol test, including `0xFD` command generation:
+  passed.
 - ECG simulator: COM6, 60 BPM, five leads connected.
 
 ## New-session prompt

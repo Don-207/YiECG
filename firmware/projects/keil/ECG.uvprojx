@@ -73,7 +73,7 @@
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>1</RunUserProg2>
             <UserProg1Name>python ..\..\..\YiCore\scripts\yi_dts_gen.py --dts ..\..\images\application\app.dts --bindings ..\..\..\YiCore\dts\bindings --output ..\..\images\application\generated</UserProg1Name>
-            <UserProg2Name>python ..\..\..\YiCore\scripts\yi_build_info_gen.py --image application --version-file ..\..\images\application\VERSION --output ..\..\images\application\generated\yi_build_info.c</UserProg2Name>
+            <UserProg2Name>python ..\..\..\YiCore\scripts\yi_build_info_gen.py --image application --version-file ..\..\images\application\VERSION --project-name YiECG --project-id 1 --output ..\..\images\application\generated\yi_build_info.c</UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopB1X>0</nStopB1X>

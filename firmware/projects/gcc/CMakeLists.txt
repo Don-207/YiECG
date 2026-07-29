@@ -37,6 +37,8 @@ execute_process(
     COMMAND "${Python3_EXECUTABLE}" "${YICORE_ROOT}/scripts/yi_build_info_gen.py"
             --image "${YIECG_IMAGE}"
             --version-file "${IMAGE_ROOT}/VERSION"
+            --project-name "YiECG"
+            --project-id 1
             --output "${GENERATED_ROOT}/yi_build_info.c"
     COMMAND_ERROR_IS_FATAL ANY
 )
