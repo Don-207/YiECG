@@ -3,7 +3,7 @@ File: context.md
 Function: Provide compact handoff context for the standalone YiECG product.
 Author: Don
 Date: 2026-07-29
-Version: 1.5.0
+Version: 1.7.0
 -->
 
 # YiECG Context
@@ -13,7 +13,7 @@ Version: 1.5.0
 - Local path: `D:\code\mcu\YiECG`
 - Product repository: `Don-207/YiECG`
 - Shared framework: `YiCore/` Git submodule
-- Pinned YiCore commit: `fe38fb5`
+- Pinned YiCore commit: `a0f21d1`
 - External ST module repository: `Don-207/YiHAL-ST`
 - Pinned YiHAL-ST commit: `321117a`
 - Workspace manifest: `yi-manifest.yml`
@@ -93,9 +93,22 @@ Version: 1.5.0
   advanced interrupt/DMA peripherals. RISC-V ISA/ABI flags must be taken from
   an official HPM5301 SDK example rather than inferred from a nearby model.
 - YiHAL-HPMicro is registered as an optional product workspace module. The
-  next step is to add `cmake/platforms/hpmicro-hpm5300.cmake` and establish a
-  minimum HPM5301EVKLite startup/linker/UART build before changing the
-  platform and SDK package states to ready.
+  YiCore working tree now contains vendor-neutral RV32 machine-mode interrupt
+  lock/restore and fence primitives plus
+  `applications/hpm5301-bringup/`. The minimum target reuses the official
+  HPM5301EVKLite startup, trap, clock, UART0, boot header, and Flash XIP linker
+  path. The primary toolchain is HPM's GCC 13.2 at
+  `D:\toolchains\rv32imac_zicsr_zifencei_multilib_b_ext-win`; the SDK
+  automatically extends the `rv32imac_zicsr_zifencei` baseline with
+  `zba/zbb/zbc/zbs`, using ABI `ilp32`. xPack GCC 12.4.0-2 remains a
+  compatibility build without B extensions. Hardware validation is still
+  required before the platform and SDK package states can change to ready.
+- Unified product creation now recognizes model `hpm5301` and reference board
+  `hpm5301evklite`. `yi board create`, `yi product create`, and `yi update`
+  generate the official-SDK CMake application, pin YiHAL-HPMicro, and
+  recursively initialize its nested HPM SDK submodule. The first generated
+  version deliberately reuses the SDK's EVK board backend; a custom PCB needs
+  its own SDK board backend before its clocks or pin wiring diverge.
 - An interrupted SDK download backup remains outside Git at
   `D:\code\mcu\YiHAL-HPMicro-partial-backup` and can be removed after confirming
   it is no longer needed.
@@ -176,6 +189,14 @@ Version: 1.5.0
 
 - YiCore `main` at `fe38fb5` is clean, matches `origin/main`, and passed all
   101 Python unit tests.
+- YiCore commit `a0f21d1` contains the HPM5301 architecture and product-creation
+  additions and passes all 107 Python tests. A generated temporary HPM5301
+  product also completed
+  an official-toolchain CMake/Ninja build. The direct bring-up release Flash
+  XIP build produced an ELF with
+  entry `0x80003000`, text 40,608 bytes, data 472 bytes, bss 8,232 bytes, and
+  a 52,184-byte BIN. BIN SHA-256 is
+  `4086AD727E19D2546D12A06835DC64BC4BD843AEDB18AA8761CE68F2799D7C80`.
 - YiECG commits `8538766` (serial upgrade protocol) and `5e7d158` (YiCore
   submodule plus context update) were pushed to `origin/main`.
 - YiHAL-HPMicro `main` is clean and pushed; GitHub reports the HPM SDK entry as
