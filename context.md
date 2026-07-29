@@ -3,7 +3,7 @@ File: context.md
 Function: Provide compact handoff context for the standalone YiECG product.
 Author: Don
 Date: 2026-07-29
-Version: 1.2.0
+Version: 1.3.0
 -->
 
 # YiECG Context
@@ -37,6 +37,17 @@ Version: 1.2.0
 - YiCore follows a Zephyr-style application/workspace layout with board
   selection, platform adapters, manifests, thin applications, and a unified
   `yi` command.
+- New independent products are created from their own repository root:
+  initialize Git, add `YiCore/` as a submodule, then run
+  `.\YiCore\yi.cmd board create <board> --from-board <reference>`,
+  `.\YiCore\yi.cmd product create --board <board>`, and optionally
+  `.\YiCore\yi.cmd image add bootloader|test`.
+- Product boards are generated below the product repository's `boards/`
+  directory and reference shared SoC DeviceTree files through `YiCore/dts/`.
+- The legacy `create-app.cmd`, `create-board.cmd`, `create-product.cmd`,
+  `create-boot.cmd`, and `create-test.cmd` commands no longer exist. The
+  underlying Python creators are import-only implementation modules; all
+  command-line creation goes through `yi`.
 - Initialize an existing product checkout with
   `git submodule update --init --recursive`, then `.\yi.cmd update`.
 - `yi update` materializes repositories pinned by `yi-manifest.yml`;
