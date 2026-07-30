@@ -17,6 +17,7 @@ firmware/projects/keil/JLinkSettings.ini
 /applications/
 /modules/
 /bootloader/
+/YiCore/
 /firmware/application/
 Tools/**/build*/
 __pycache__/

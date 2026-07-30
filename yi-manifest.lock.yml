@@ -2,6 +2,10 @@ manifest:
   group-filter:
   - -hal-hpmicro
   projects:
+  - name: YiCore
+    url: https://github.com/Don-207/YiCore.git
+    revision: 968c31ddbc2d7e9911b783a27e0c34c06daf1eb7
+    path: YiECG/YiCore
   - name: YiHAL-ST
     url: https://github.com/Don-207/YiHAL-ST.git
     revision: 321117a5282e7217c71e4d9b1c49d863c5cbd6c3

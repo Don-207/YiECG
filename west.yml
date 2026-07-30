@@ -12,8 +12,13 @@ manifest:
     - +serial
     - +debug
     - +bootloader
+  projects:
+    - name: YiCore
+      url: https://github.com/Don-207/YiCore.git
+      revision: 968c31ddbc2d7e9911b783a27e0c34c06daf1eb7
+      path: YiCore
+      import:
+        file: yi-modules.yml
+        path-prefix: YiECG
   self:
-    path: .
-    import:
-      file: YiCore/yi-modules.yml
-      path-prefix: YiECG
+    path: YiECG

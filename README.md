@@ -18,7 +18,7 @@ release binaries independent from the shared YiCore framework.
 firmware/               Shared firmware plus application/bootloader/test images
 boards/ECG-Board/       Product PCB DeviceTree description
 Tools/ECGMonitor/       Qt host application, tests, captures, and runtime
-YiCore/                 Shared framework pinned as a Git submodule
+YiCore/                 Shared framework pinned and managed by west
 modules/hal/st/         Generated workspace checkout of YiHAL-ST
 modules/lib/lwrb/       Generated LwRB checkout
 modules/debug/          Generated SEGGER RTT checkout
@@ -30,15 +30,19 @@ west.yml                Active west module groups for this product
 ## Clone
 
 ```powershell
-git clone --recurse-submodules https://github.com/Don-207/YiECG.git
+git clone https://github.com/Don-207/YiECG.git
+cd YiECG
+python -m pip install west
+python -m west init -l .
+python -m west update
 ```
 
 For an existing checkout:
 
 ```powershell
-git submodule update --init --recursive
 python -m pip install west
-.\yi.cmd update
+python -m west init -l .
+python -m west update
 ```
 
 `yi update` delegates to west. `west.yml` enables the ST, serial, debug, and
@@ -56,7 +60,7 @@ intentional revision change:
 
 Open `firmware/projects/keil/ECG.uvprojx` with Keil MDK-ARM and build the
 `ECG` target. The production application references shared sources and
-generators below the pinned `YiCore/` submodule and ST device support below
+generators below the pinned west-managed `YiCore/` project and ST support below
 `modules/hal/st/`.
 
 GCC uses one CMake entry and selects only the image delta:
@@ -84,12 +88,10 @@ ctest --test-dir Tools/ECGMonitor/build --output-on-failure
 ## Updating YiCore
 
 Framework changes do not enter this product automatically. Update and validate
-the submodule intentionally:
+the pinned revision in `west.yml` intentionally, then run:
 
 ```powershell
-git -C YiCore fetch origin
-git -C YiCore checkout <tested-yicore-tag-or-commit>
-git add YiCore
+python -m west update
 ```
 
-Commit the new submodule pointer only after the firmware and host tests pass.
+Commit the new `west.yml` revision only after firmware and host tests pass.
