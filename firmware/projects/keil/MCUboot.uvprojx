@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xE,LWRB_DISABLE_ATOMIC,NDEBUG</Define>
               <Undefine></Undefine>
-              <IncludePath>../../common/Core/Inc;../../images/bootloader/generated;../../../YiCore/applications/mcuboot-stm32f103/Core/Inc;../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../modules/hal/st/cmsis/Device/ST/STM32F1xx/Include;../../../modules/hal/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/subsys/partition;../../../YiCore/subsys/boot/mcuboot;../../../YiCore/subsys/boot/mcuboot/include;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../YiCore/third_party/RTT;../../../YiCore/third_party/lwrb/lwrb/src/include;../../../YiCore/third_party/mcuboot/boot/bootutil/include;../../../YiCore/third_party/mcuboot/boot/bootutil/src;../../../YiCore/third_party/mcuboot/ext/tinycrypt/lib/include</IncludePath>
+              <IncludePath>../../common/Core/Inc;../../images/bootloader/generated;../../../YiCore/applications/mcuboot-stm32f103/Core/Inc;../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Inc/Legacy;../../../modules/hal/st/stm32cube/stm32f1xx_hal_driver/Inc;../../../modules/hal/st/cmsis/Device/ST/STM32F1xx/Include;../../../modules/hal/st/cmsis/Include;../../../YiCore/core;../../../YiCore/drivers/led;../../../YiCore/drivers/uart;../../../YiCore/drivers/gpio;../../../YiCore/drivers/pinmux;../../../YiCore/drivers/clock;../../../YiCore/drivers/flash;../../../YiCore/drivers/eeprom;../../../YiCore/drivers/eeprom/at24c02;../../../YiCore/drivers/timer;../../../YiCore/drivers/spi;../../../YiCore/drivers/i2c;../../../YiCore/drivers/can;../../../YiCore/drivers/adc;../../../YiCore/drivers/adc/ads1298;../../../YiCore/subsys/console;../../../YiCore/subsys/log;../../../YiCore/subsys/timer;../../../YiCore/subsys/partition;../../../YiCore/subsys/boot/mcuboot;../../../YiCore/subsys/boot/mcuboot/include;../../../YiCore/ports/rtt;../../../YiCore/soc/st/stm32/stm32f1;../../../modules/debug/segger-rtt/RTT;../../../modules/debug/segger-rtt/Config;../../../modules/lib/lwrb/lwrb/src/include;../../../bootloader/mcuboot/boot/bootutil/include;../../../bootloader/mcuboot/boot/bootutil/src;../../../bootloader/mcuboot/ext/tinycrypt/lib/include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -835,12 +835,12 @@
             <File>
               <FileName>SEGGER_RTT.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\RTT\SEGGER_RTT.c</FilePath>
+              <FilePath>..\..\..\modules\debug\segger-rtt\RTT\SEGGER_RTT.c</FilePath>
             </File>
             <File>
               <FileName>lwrb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\lwrb\lwrb\src\lwrb\lwrb.c</FilePath>
+              <FilePath>..\..\..\modules\lib\lwrb\lwrb\src\lwrb\lwrb.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -875,87 +875,87 @@
             <File>
               <FileName>boot_record.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\boot_record.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\boot_record.c</FilePath>
             </File>
             <File>
               <FileName>bootutil_img_hash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\bootutil_img_hash.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\bootutil_img_hash.c</FilePath>
             </File>
             <File>
               <FileName>bootutil_img_security_cnt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\bootutil_img_security_cnt.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\bootutil_img_security_cnt.c</FilePath>
             </File>
             <File>
               <FileName>bootutil_misc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\bootutil_misc.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\bootutil_misc.c</FilePath>
             </File>
             <File>
               <FileName>bootutil_area.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\bootutil_area.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\bootutil_area.c</FilePath>
             </File>
             <File>
               <FileName>bootutil_loader.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\bootutil_loader.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\bootutil_loader.c</FilePath>
             </File>
             <File>
               <FileName>bootutil_public.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\bootutil_public.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\bootutil_public.c</FilePath>
             </File>
             <File>
               <FileName>caps.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\caps.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\caps.c</FilePath>
             </File>
             <File>
               <FileName>encrypted.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\encrypted.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\encrypted.c</FilePath>
             </File>
             <File>
               <FileName>fault_injection_hardening.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\fault_injection_hardening.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\fault_injection_hardening.c</FilePath>
             </File>
             <File>
               <FileName>image_validate.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\image_validate.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\image_validate.c</FilePath>
             </File>
             <File>
               <FileName>loader.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\loader.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\loader.c</FilePath>
             </File>
             <File>
               <FileName>swap_misc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\swap_misc.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\swap_misc.c</FilePath>
             </File>
             <File>
               <FileName>swap_scratch.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\swap_scratch.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\swap_scratch.c</FilePath>
             </File>
             <File>
               <FileName>tlv.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\boot\bootutil\src\tlv.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\boot\bootutil\src\tlv.c</FilePath>
             </File>
             <File>
               <FileName>sha256.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\ext\tinycrypt\lib\source\sha256.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\ext\tinycrypt\lib\source\sha256.c</FilePath>
             </File>
             <File>
               <FileName>utils.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\YiCore\third_party\mcuboot\ext\tinycrypt\lib\source\utils.c</FilePath>
+              <FilePath>..\..\..\bootloader\mcuboot\ext\tinycrypt\lib\source\utils.c</FilePath>
             </File>
           </Files>
         </Group>

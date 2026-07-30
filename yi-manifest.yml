@@ -1,19 +1,9 @@
 # File: yi-manifest.yml
-# Function: Pin external YiECG workspace modules to reproducible revisions.
+# Function: Declare YiECG-specific external modules.
 # Author: Don
 # Date: 2026-07-28
-# Version: 1.1.0
+# Version: 1.3.0
 
 manifest:
   version: "1.0"
-  projects:
-    - name: YiHAL-ST
-      url: https://github.com/Don-207/YiHAL-ST.git
-      revision: 321117a5282e7217c71e4d9b1c49d863c5cbd6c3
-      path: modules/hal/st
-
-    - name: YiHAL-HPMicro
-      url: https://github.com/Don-207/YiHAL-HPMicro.git
-      revision: 5d8e4881ef930506ecc4eabb54ccf66513ff12c8
-      path: modules/hal/hpmicro
-      optional: true
+  projects: []

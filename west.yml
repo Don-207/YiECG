@@ -1,0 +1,19 @@
+# File: west.yml
+# Function: Select YiECG workspace modules managed by west.
+# Author: Don
+# Date: 2026-07-30
+# Version: 1.0.0
+
+manifest:
+  version: "1.2"
+  group-filter:
+    - +hal-st
+    - -hal-hpmicro
+    - +serial
+    - +debug
+    - +bootloader
+  self:
+    path: .
+    import:
+      file: YiCore/yi-modules.yml
+      path-prefix: YiECG

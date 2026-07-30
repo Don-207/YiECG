@@ -1,7 +1,30 @@
 manifest:
-  version: '1.0'
+  group-filter:
+  - -hal-hpmicro
   projects:
   - name: YiHAL-ST
     url: https://github.com/Don-207/YiHAL-ST.git
     revision: 321117a5282e7217c71e4d9b1c49d863c5cbd6c3
-    path: modules/hal/st
+    path: YiECG/modules/hal/st
+    groups:
+    - hal-st
+  - name: lwrb
+    url: https://github.com/MaJerle/lwrb.git
+    revision: 77b2bdbecf60cd80e449f5c61bde72ec195efac4
+    path: YiECG/modules/lib/lwrb
+    groups:
+    - serial
+  - name: segger-rtt
+    url: https://github.com/SEGGERMicro/RTT.git
+    revision: 4d8feab3150f86f37a9d323ddc88d6cdf5673072
+    path: YiECG/modules/debug/segger-rtt
+    groups:
+    - debug
+  - name: mcuboot
+    url: https://github.com/mcu-tools/mcuboot.git
+    revision: 6d3b3d2c38ab20c242e5b9abb04d050086383eb2
+    path: YiECG/bootloader/mcuboot
+    groups:
+    - bootloader
+  self:
+    path: YiECG

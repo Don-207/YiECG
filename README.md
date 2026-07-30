@@ -20,7 +20,11 @@ boards/ECG-Board/       Product PCB DeviceTree description
 Tools/ECGMonitor/       Qt host application, tests, captures, and runtime
 YiCore/                 Shared framework pinned as a Git submodule
 modules/hal/st/         Generated workspace checkout of YiHAL-ST
+modules/lib/lwrb/       Generated LwRB checkout
+modules/debug/          Generated SEGGER RTT checkout
+bootloader/mcuboot/     Generated MCUboot checkout
 yi-manifest.yml         Reproducible external-module declaration
+west.yml                Active west module groups for this product
 ```
 
 ## Clone
@@ -33,13 +37,16 @@ For an existing checkout:
 
 ```powershell
 git submodule update --init --recursive
+python -m pip install west
 .\yi.cmd update
 ```
 
-`yi update` checks out YiHAL-ST at the revision pinned by
-`yi-manifest.yml`. The generated `modules/` directory is not committed to the
-product repository. Refresh the lock file after intentionally changing a
-module revision:
+`yi update` delegates to west. `west.yml` enables the ST, serial, debug, and
+bootloader groups and disables HPMicro, so only YiHAL-ST, LwRB, SEGGER RTT,
+and MCUboot are active. YiCore owns their URLs and revisions in
+`YiCore/yi-modules.yml`. The generated `modules/` and `bootloader/`
+directories are not committed. Refresh the resolved active manifest after an
+intentional revision change:
 
 ```powershell
 .\yi.cmd manifest freeze
