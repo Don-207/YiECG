@@ -4,7 +4,7 @@ manifest:
   projects:
   - name: YiCore
     url: https://github.com/Don-207/YiCore.git
-    revision: b7c725dad4445685f09461f49e166a1c124b4e63
+    revision: 1715b0f97c8507490a5124aeb3bb6d2dfa767971
     path: YiECG/YiCore
   - name: YiHAL-ST
     url: https://github.com/Don-207/YiHAL-ST.git
