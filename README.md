@@ -23,7 +23,6 @@ modules/hal/st/         Generated workspace checkout of YiHAL-ST
 modules/lib/lwrb/       Generated LwRB checkout
 modules/debug/          Generated SEGGER RTT checkout
 bootloader/mcuboot/     Generated MCUboot checkout
-yi-manifest.yml         Reproducible external-module declaration
 west.yml                Active west module groups for this product
 ```
 
@@ -53,7 +52,7 @@ directories are not committed. Refresh the resolved active manifest after an
 intentional revision change:
 
 ```powershell
-.\yi.cmd manifest freeze
+.\YiCore\yi.cmd manifest freeze
 ```
 
 ## Firmware build

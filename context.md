@@ -12,11 +12,11 @@ Version: 1.7.0
 
 - Local path: `D:\code\mcu\YiECG`
 - Product repository: `Don-207/YiECG`
-- Shared framework: `YiCore/` Git submodule
-- Pinned YiCore commit: `a0f21d1`
+- Shared framework: `YiCore/` west project
+- Pinned YiCore commit: declared in `west.yml`
 - External ST module repository: `Don-207/YiHAL-ST`
 - Pinned YiHAL-ST commit: `321117a`
-- Workspace manifest: `yi-manifest.yml`
+- Workspace manifest: `west.yml`
 - Generated module checkout: `modules/hal/st/` (ignored by product Git)
 - Unified command entry: `yi.cmd`
 - MCU: STM32F103RCT6
@@ -38,7 +38,7 @@ Version: 1.7.0
   selection, platform adapters, manifests, thin applications, and a unified
   `yi` command.
 - New independent products are created from their own repository root:
-  initialize Git, add `YiCore/` as a submodule, then run
+  initialize Git, bootstrap YiCore, then run
   `.\YiCore\yi.cmd board create <board> --from-board <reference>`,
   `.\YiCore\yi.cmd product create --board <board>`, and optionally
   `.\YiCore\yi.cmd image add bootloader|test`.
@@ -49,10 +49,10 @@ Version: 1.7.0
   underlying Python creators are import-only implementation modules; all
   command-line creation goes through `yi`.
 - Initialize an existing product checkout with
-  `git submodule update --init --recursive`, then `.\yi.cmd update`.
-- `yi update` materializes repositories pinned by `yi-manifest.yml`;
+  `python -m west init -l .`, then `python -m west update`.
+- `yi update` materializes active repositories pinned by `west.yml`;
   `yi manifest freeze` writes full checked-out SHAs to
-  `yi-manifest.lock.yml`.
+  `west.lock.yml`.
 - YiECG GCC and Keil projects both obtain STM32F1 CMSIS, Device, HAL, and LL
   files from `modules/hal/st`, not from product-local SDK copies.
 - YiHAL-ST preserves upstream ST sources and licenses. YiCore-owned drivers,

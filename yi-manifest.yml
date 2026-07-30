@@ -1,9 +1,0 @@
-# File: yi-manifest.yml
-# Function: Declare YiECG-specific external modules.
-# Author: Don
-# Date: 2026-07-28
-# Version: 1.3.0
-
-manifest:
-  version: "1.0"
-  projects: []
