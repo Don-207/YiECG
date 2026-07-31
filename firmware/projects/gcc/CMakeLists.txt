@@ -20,6 +20,12 @@ get_filename_component(YIECG_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 set(YICORE_ROOT "${YIECG_ROOT}/YiCore")
 set(YI_HAL_ST_ROOT "${YIECG_ROOT}/modules/hal/st" CACHE PATH
     "Root of the YiHAL-ST module")
+set(YI_LWRB_ROOT "${YIECG_ROOT}/modules/lib/lwrb" CACHE PATH
+    "Root of the external LwRB module")
+set(YI_SEGGER_RTT_ROOT "${YIECG_ROOT}/modules/debug/segger-rtt" CACHE PATH
+    "Root of the external SEGGER RTT module")
+set(MCUBOOT_ROOT "${YIECG_ROOT}/bootloader/mcuboot" CACHE PATH
+    "Root of the external MCUboot project")
 set(COMMON_ROOT "${YIECG_ROOT}/firmware/common")
 set(IMAGE_ROOT "${YIECG_ROOT}/firmware/images/${YIECG_IMAGE}")
 set(GENERATED_ROOT "${IMAGE_ROOT}/generated")
@@ -103,8 +109,8 @@ set(YIECG_SOURCES
     "${YICORE_ROOT}/subsys/log/yi_log.c"
     "${YICORE_ROOT}/subsys/timer/yi_soft_timer.c"
     "${YICORE_ROOT}/ports/rtt/yi_rtt.c"
-    "${YICORE_ROOT}/third_party/RTT/SEGGER_RTT.c"
-    "${YICORE_ROOT}/third_party/lwrb/lwrb/src/lwrb/lwrb.c"
+    "${YI_SEGGER_RTT_ROOT}/RTT/SEGGER_RTT.c"
+    "${YI_LWRB_ROOT}/lwrb/src/lwrb/lwrb.c"
     "${GENERATED_ROOT}/yi_generated.c"
     "${GENERATED_ROOT}/yi_build_info.c"
 )
@@ -119,7 +125,6 @@ if(YIECG_IMAGE STREQUAL "application")
 endif()
 
 if(YIECG_IMAGE STREQUAL "bootloader")
-    set(MCUBOOT_ROOT "${YICORE_ROOT}/third_party/mcuboot")
     list(APPEND YIECG_SOURCES
         "${YICORE_ROOT}/applications/mcuboot-stm32f103/Core/Src/yi_mcuboot_board.c"
         "${YICORE_ROOT}/subsys/boot/mcuboot/yi_mcuboot_flash_map.c"
@@ -178,18 +183,19 @@ target_include_directories("yiecg-${YIECG_IMAGE}.elf" PRIVATE
     "${YICORE_ROOT}/subsys/boot/mcuboot/include"
     "${YICORE_ROOT}/ports/rtt"
     "${YICORE_ROOT}/soc/st/stm32/stm32f1"
-    "${YICORE_ROOT}/third_party/RTT"
-    "${YICORE_ROOT}/third_party/lwrb/lwrb/src/include"
+    "${YI_SEGGER_RTT_ROOT}/RTT"
+    "${YI_SEGGER_RTT_ROOT}/Config"
+    "${YI_LWRB_ROOT}/lwrb/src/include"
 )
 
 if(YIECG_IMAGE STREQUAL "bootloader")
     target_compile_definitions("yiecg-${YIECG_IMAGE}.elf" PRIVATE NDEBUG)
     target_include_directories("yiecg-${YIECG_IMAGE}.elf" PRIVATE
         "${YICORE_ROOT}/applications/mcuboot-stm32f103/Core/Inc"
-        "${YICORE_ROOT}/third_party/mcuboot/boot/bootutil/include"
-        "${YICORE_ROOT}/third_party/mcuboot/boot/bootutil/src"
-        "${YICORE_ROOT}/third_party/mcuboot/ext/tinycrypt/lib/include"
-        "${YICORE_ROOT}/third_party/mcuboot/ext/mbedtls/include")
+        "${MCUBOOT_ROOT}/boot/bootutil/include"
+        "${MCUBOOT_ROOT}/boot/bootutil/src"
+        "${MCUBOOT_ROOT}/ext/tinycrypt/lib/include"
+        "${MCUBOOT_ROOT}/ext/mbedtls/include")
 endif()
 
 target_compile_options("yiecg-${YIECG_IMAGE}.elf" PRIVATE
@@ -238,7 +244,7 @@ if(YIECG_IMAGE STREQUAL "application")
     string(STRIP "${YIECG_APPLICATION_VERSION}" YIECG_APPLICATION_VERSION)
     add_custom_command(TARGET "yiecg-${YIECG_IMAGE}.elf" POST_BUILD
         COMMAND "${Python3_EXECUTABLE}"
-            "${YICORE_ROOT}/third_party/mcuboot/scripts/imgtool.py" sign
+            "${MCUBOOT_ROOT}/scripts/imgtool.py" sign
             --header-size 0x200
             --align 2
             --slot-size 0x18000

@@ -1,7 +1,0 @@
-manifest:
-  version: '1.0'
-  projects:
-  - name: YiHAL-ST
-    url: https://github.com/Don-207/YiHAL-ST.git
-    revision: 321117a5282e7217c71e4d9b1c49d863c5cbd6c3
-    path: modules/hal/st

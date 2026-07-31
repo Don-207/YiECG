@@ -1,0 +1,24 @@
+# File: west.yml
+# Function: Select YiECG workspace modules managed by west.
+# Author: Don
+# Date: 2026-07-30
+# Version: 1.0.0
+
+manifest:
+  version: "1.2"
+  group-filter:
+    - +hal-st
+    - -hal-hpmicro
+    - +serial
+    - +debug
+    - +bootloader
+  projects:
+    - name: YiCore
+      url: https://github.com/Don-207/YiCore.git
+      revision: 1715b0f97c8507490a5124aeb3bb6d2dfa767971
+      path: YiCore
+      import:
+        file: yi-modules.yml
+        path-prefix: YiECG
+  self:
+    path: YiECG
